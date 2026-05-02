@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Sách lật: Thỏ và Rùa</title>
+<style>
+    body {
+        margin: 0;
+        background: #e0f7fa;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+
+    .book {
+        width: 460px;
+        height: 650px;
+        position: relative;
+        perspective: 2000px;
+    }
+
+    .page {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background: white;
+        border-radius: 0 18px 18px 0;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        transform-origin: left;
+        transition: transform 0.8s;
+        backface-visibility: hidden;
+        padding: 25px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .page img {
+        width: 100%;
+        height: 360px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+        text-align: center;
+        color: #e53935;
+        font-size: 34px;
+        margin: 10px 0 20px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #2e7d32;
+        font-size: 22px;
+        margin: 15px 0 10px;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #333;
+        text-align: justify;
+        flex-grow: 1;
+    }
+
+    .controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+    }
+
+    button {
+        padding: 10px 20px;
+        background: #43a047;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #2e7d32;
+    }
+
+    .flipped {
+        transform: rotateY(-180deg);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+    <!-- Trang bìa -->
+    <div class="page" id="p0" style="z-index: 9;">
+        <h1>THỎ VÀ RÙA</h1>
+        <img src="image_bia_tho_rua.jpg" alt="Bìa truyện Thỏ và Rùa">
+        <p style="text-align:center; font-style:italic; font-weight:bold; color:#f57c00;">
+            Câu chuyện về sự kiên trì và không chủ quan
+        </p>
+        <div class="controls">
+            <span></span>
+            <button onclick="next(0)">Bắt đầu đọc ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 1 -->
+    <div class="page" id="p1" style="z-index: 8;">
+        <h2>1. Thỏ khoe tài</h2>
+        <img src="image_1.jpg" alt="Thỏ và Rùa trong khu rừng">
+        <p>Trong khu rừng xanh, Thỏ nổi tiếng chạy rất nhanh. Rùa thì chậm chạp nhưng luôn kiên trì. Một ngày nọ, Thỏ khoe khoang rằng không ai chạy nhanh bằng mình.</p>
+        <div class="controls">
+            <button onclick="prev(1)">⬅ Trang bìa</button>
+            <button onclick="next(1)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 2 -->
+    <div class="page" id="p2" style="z-index: 7;">
+        <h2>2. Lời thách đấu</h2>
+        <img src="image_2.jpg" alt="Rùa thách Thỏ thi chạy">
+        <p>Rùa nhẹ nhàng nói: “Chúng ta thử thi chạy xem nhé!” Thỏ bật cười vì nghĩ rằng Rùa chậm chạp sẽ không bao giờ thắng được mình.</p>
+        <div class="controls">
+            <button onclick="prev(2)">⬅ Quay lại</button>
+            <button onclick="next(2)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 3 -->
+    <div class="page" id="p3" style="z-index: 6;">
+        <h2>3. Cuộc đua bắt đầu</h2>
+        <img src="image_3.jpg" alt="Thỏ và Rùa bắt đầu cuộc đua">
+        <p>Cuộc đua bắt đầu. Thỏ phóng đi rất nhanh, còn Rùa vẫn chậm rãi bước từng bước về phía trước, không hề nản lòng.</p>
+        <div class="controls">
+            <button onclick="prev(3)">⬅ Quay lại</button>
+            <button onclick="next(3)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 4 -->
+    <div class="page" id="p4" style="z-index: 5;">
+        <h2>4. Thỏ chủ quan</h2>
+        <img src="image_4.jpg" alt="Thỏ ngủ dưới gốc cây">
+        <p>Thỏ quay lại thấy Rùa còn ở rất xa nên nghĩ: “Mình nghỉ một lát cũng không sao.” Nói rồi, Thỏ nằm xuống dưới gốc cây và ngủ say.</p>
+        <div class="controls">
+            <button onclick="prev(4)">⬅ Quay lại</button>
+            <button onclick="next(4)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 5 -->
+    <div class="page" id="p5" style="z-index: 4;">
+        <h2>5. Rùa kiên trì</h2>
+        <img src="image_5.jpg" alt="Rùa đi qua Thỏ đang ngủ">
+        <p>Trong khi Thỏ ngủ, Rùa vẫn tiếp tục bước đi. Dù chậm, Rùa không dừng lại và từng chút một tiến gần đến vạch đích.</p>
+        <div class="controls">
+            <button onclick="prev(5)">⬅ Quay lại</button>
+            <button onclick="next(5)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 6 -->
+    <div class="page" id="p6" style="z-index: 3;">
+        <h2>6. Rùa chiến thắng</h2>
+        <img src="image_6.jpg" alt="Rùa về đích trước Thỏ">
+        <p>Khi Thỏ tỉnh dậy và chạy thật nhanh thì đã quá muộn. Rùa đã về đích trước trong tiếng reo vui của mọi người.</p>
+        <div class="controls">
+            <button onclick="prev(6)">⬅ Quay lại</button>
+            <button onclick="next(6)">Tiếp theo ➜</button>
+        </div>
+    </div>
+
+    <!-- Trang 7 -->
+    <div class="page" id="p7" style="z-index: 2;">
+        <h2>7. Bài học quý giá</h2>
+        <img src="image_7.jpg" alt="Thỏ nhận lỗi và Rùa chia sẻ bài học">
+        <p>Thỏ hiểu ra rằng mình đã quá chủ quan. Rùa mỉm cười nói: “Chậm nhưng kiên trì thì vẫn có thể thành công.”</p>
+        <div class="controls">
+            <button onclick="prev(7)">⬅ Quay lại</button>
+            <button onclick="location.reload()">Đọc lại ↺</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function next(n) {
+    const page = document.getElementById("p" + n);
+    page.classList.add("flipped");
+    setTimeout(() => {
+        page.style.zIndex = n;
+    }, 500);
+}
+
+function prev(n) {
+    const page = document.getElementById("p" + (n - 1));
+    page.classList.remove("flipped");
+    page.style.zIndex = 9 - n + 1;
+}
+</script>
+
+</body>
+</html>
